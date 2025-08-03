@@ -1,0 +1,58 @@
+# doc-ingestor-mcp Configuration
+
+# Server settings
+server:
+  name: "doc-ingestor-mcp"
+  version: "1.0.0"
+  max_queue_size: 3
+  temp_dir: "./temp"
+
+# Docling processing settings
+docling:
+  # Default pipeline: standard, vlm, asr
+  default_pipeline: "standard"
+  
+  # Auto-detection settings
+  auto_detect_pipeline: true
+  auto_detect_ocr: true
+  
+  # OCR settings
+  ocr:
+    default_engine: "easyocr"
+    default_languages: ["eng"]
+    
+  # PDF settings
+  pdf:
+    default_backend: "dlparse_v4"
+    fallback_backend: "pypdfium2"
+    
+  # Table processing
+  table:
+    default_mode: "accurate"
+    
+  # Performance settings
+  performance:
+    max_memory_gb: 6
+    enable_mlx: true
+    num_threads: 4
+
+# Logging configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "./logs/server.log"
+  max_file_size_mb: 10
+  backup_count: 5
+
+# File handling
+files:
+  max_download_timeout_seconds: 600
+  allowed_url_schemes: ["http", "https", "ftp"]
+  temp_file_cleanup_hours: 24
+  
+# Error handling and fallbacks
+error_handling:
+  enable_pipeline_fallback: true
+  enable_backend_fallback: true
+  max_retries: 3
+  retry_delay_seconds: 2
